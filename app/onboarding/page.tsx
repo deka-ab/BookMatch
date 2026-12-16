@@ -1,11 +1,11 @@
 'use client'
-import { useState } from 'react'
+import { useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import { Chip } from '@/components/Chip'
 import { GoalCard } from '@/components/GoalCard'
 import { ProgressBar } from '@/components/ProgressBar'
 import { INTERESTS, GENRES, GOALS } from '@/data'
-
+import { saveOnboarding } from './actions'
 
 
 const STEP_CONFIG = [
@@ -34,6 +34,8 @@ export default function OnboardingPage() {
   const [selectedGoals, setSelectedGoals] = useState<Set<string>>(new Set())
   const [animating, setAnimating] = useState(false)
   const [direction, setDirection] = useState<'forward' | 'back'>('forward')
+  const [saving, startSaving] = useTransition()
+  const [saveError, setSaveError] = useState<string | null>(null)
 
   const toggle = (set: Set<string>, setFn: (s: Set<string>) => void, id: string) => {
     const next = new Set(set)
@@ -49,16 +51,32 @@ export default function OnboardingPage() {
     return false
   }
 
+  // Siste steg: lagre valgene på serveren før vi går videre.
+  const finish = () => {
+    setSaveError(null)
+    startSaving(async () => {
+      const result = await saveOnboarding({
+        interests: [...selectedInterests],
+        genres: [...selectedGenres],
+        goals: [...selectedGoals],
+      })
+      if (result.ok) router.push('/complete')
+      else setSaveError(result.error)
+    })
+  }
+
   const goToStep = (dir: 'forward' | 'back') => {
+    if (saving) return
+    if (dir === 'forward' && step === 3) {
+      finish()
+      return
+    }
+    setSaveError(null)
     setDirection(dir)
     setAnimating(true)
     setTimeout(() => {
       if (dir === 'forward') {
-        if (step === 3) {
-          router.push('/complete')
-        } else {
-          setStep(step + 1)
-        }
+        setStep(step + 1)
       } else {
         if (step === 1) {
           router.push('/')
@@ -238,7 +256,7 @@ export default function OnboardingPage() {
 
             <button
               onClick={() => goToStep('forward')}
-              disabled={!canContinue()}
+              disabled={!canContinue() || saving}
               style={{
                 padding: '14px 36px', borderRadius: '100px', border: 'none',
                 backgroundColor: canContinue() ? '#C4622D' : '#E2D9CC',
@@ -264,13 +282,19 @@ export default function OnboardingPage() {
                 }
               }}
             >
-              {step === 3 ? 'Find my books' : 'Continue'}
+              {step === 3 ? (saving ? 'Saving…' : 'Find my books') : 'Continue'}
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <path d="M6 12L10 8L6 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
           </div>
         </div>
+
+        {saveError && (
+          <p role="alert" style={{ textAlign: 'center', fontFamily: 'Outfit, sans-serif', fontSize: '14px', color: '#B3261E', marginTop: '20px' }}>
+            {saveError}
+          </p>
+        )}
 
         <p style={{ textAlign: 'center', fontFamily: 'Outfit, sans-serif', fontSize: '13px', color: '#C4B8A8', marginTop: '20px' }}>
           {totalSelections > 0
