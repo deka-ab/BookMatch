@@ -36,16 +36,19 @@ export type UserSumAggregateOutputType = {
 
 export type UserMinAggregateOutputType = {
   userid: number | null
+  demoKey: string | null
   createdAt: Date | null
 }
 
 export type UserMaxAggregateOutputType = {
   userid: number | null
+  demoKey: string | null
   createdAt: Date | null
 }
 
 export type UserCountAggregateOutputType = {
   userid: number
+  demoKey: number
   createdAt: number
   _all: number
 }
@@ -61,16 +64,19 @@ export type UserSumAggregateInputType = {
 
 export type UserMinAggregateInputType = {
   userid?: true
+  demoKey?: true
   createdAt?: true
 }
 
 export type UserMaxAggregateInputType = {
   userid?: true
+  demoKey?: true
   createdAt?: true
 }
 
 export type UserCountAggregateInputType = {
   userid?: true
+  demoKey?: true
   createdAt?: true
   _all?: true
 }
@@ -163,6 +169,7 @@ export type UserGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 
 export type UserGroupByOutputType = {
   userid: number
+  demoKey: string | null
   createdAt: Date
   _count: UserCountAggregateOutputType | null
   _avg: UserAvgAggregateOutputType | null
@@ -191,6 +198,7 @@ export type UserWhereInput = {
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   userid?: Prisma.IntFilter<"User"> | number
+  demoKey?: Prisma.StringNullableFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   hasInterest?: Prisma.HasInterestListRelationFilter
   preferences?: Prisma.PreferListRelationFilter
@@ -199,6 +207,7 @@ export type UserWhereInput = {
 
 export type UserOrderByWithRelationInput = {
   userid?: Prisma.SortOrder
+  demoKey?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   hasInterest?: Prisma.HasInterestOrderByRelationAggregateInput
   preferences?: Prisma.PreferOrderByRelationAggregateInput
@@ -207,6 +216,7 @@ export type UserOrderByWithRelationInput = {
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
   userid?: number
+  demoKey?: string
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
@@ -214,10 +224,11 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   hasInterest?: Prisma.HasInterestListRelationFilter
   preferences?: Prisma.PreferListRelationFilter
   goals?: Prisma.UserGoalListRelationFilter
-}, "userid">
+}, "userid" | "demoKey">
 
 export type UserOrderByWithAggregationInput = {
   userid?: Prisma.SortOrder
+  demoKey?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
   _avg?: Prisma.UserAvgOrderByAggregateInput
@@ -231,10 +242,12 @@ export type UserScalarWhereWithAggregatesInput = {
   OR?: Prisma.UserScalarWhereWithAggregatesInput[]
   NOT?: Prisma.UserScalarWhereWithAggregatesInput | Prisma.UserScalarWhereWithAggregatesInput[]
   userid?: Prisma.IntWithAggregatesFilter<"User"> | number
+  demoKey?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
 }
 
 export type UserCreateInput = {
+  demoKey?: string | null
   createdAt?: Date | string
   hasInterest?: Prisma.HasInterestCreateNestedManyWithoutUserInput
   preferences?: Prisma.PreferCreateNestedManyWithoutUserInput
@@ -243,6 +256,7 @@ export type UserCreateInput = {
 
 export type UserUncheckedCreateInput = {
   userid?: number
+  demoKey?: string | null
   createdAt?: Date | string
   hasInterest?: Prisma.HasInterestUncheckedCreateNestedManyWithoutUserInput
   preferences?: Prisma.PreferUncheckedCreateNestedManyWithoutUserInput
@@ -250,6 +264,7 @@ export type UserUncheckedCreateInput = {
 }
 
 export type UserUpdateInput = {
+  demoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   hasInterest?: Prisma.HasInterestUpdateManyWithoutUserNestedInput
   preferences?: Prisma.PreferUpdateManyWithoutUserNestedInput
@@ -258,6 +273,7 @@ export type UserUpdateInput = {
 
 export type UserUncheckedUpdateInput = {
   userid?: Prisma.IntFieldUpdateOperationsInput | number
+  demoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   hasInterest?: Prisma.HasInterestUncheckedUpdateManyWithoutUserNestedInput
   preferences?: Prisma.PreferUncheckedUpdateManyWithoutUserNestedInput
@@ -266,20 +282,24 @@ export type UserUncheckedUpdateInput = {
 
 export type UserCreateManyInput = {
   userid?: number
+  demoKey?: string | null
   createdAt?: Date | string
 }
 
 export type UserUpdateManyMutationInput = {
+  demoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type UserUncheckedUpdateManyInput = {
   userid?: Prisma.IntFieldUpdateOperationsInput | number
+  demoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type UserCountOrderByAggregateInput = {
   userid?: Prisma.SortOrder
+  demoKey?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -289,11 +309,13 @@ export type UserAvgOrderByAggregateInput = {
 
 export type UserMaxOrderByAggregateInput = {
   userid?: Prisma.SortOrder
+  demoKey?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type UserMinOrderByAggregateInput = {
   userid?: Prisma.SortOrder
+  demoKey?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -304,6 +326,10 @@ export type UserSumOrderByAggregateInput = {
 export type UserScalarRelationFilter = {
   is?: Prisma.UserWhereInput
   isNot?: Prisma.UserWhereInput
+}
+
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -361,6 +387,7 @@ export type UserUpdateOneRequiredWithoutPreferencesNestedInput = {
 }
 
 export type UserCreateWithoutGoalsInput = {
+  demoKey?: string | null
   createdAt?: Date | string
   hasInterest?: Prisma.HasInterestCreateNestedManyWithoutUserInput
   preferences?: Prisma.PreferCreateNestedManyWithoutUserInput
@@ -368,6 +395,7 @@ export type UserCreateWithoutGoalsInput = {
 
 export type UserUncheckedCreateWithoutGoalsInput = {
   userid?: number
+  demoKey?: string | null
   createdAt?: Date | string
   hasInterest?: Prisma.HasInterestUncheckedCreateNestedManyWithoutUserInput
   preferences?: Prisma.PreferUncheckedCreateNestedManyWithoutUserInput
@@ -390,6 +418,7 @@ export type UserUpdateToOneWithWhereWithoutGoalsInput = {
 }
 
 export type UserUpdateWithoutGoalsInput = {
+  demoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   hasInterest?: Prisma.HasInterestUpdateManyWithoutUserNestedInput
   preferences?: Prisma.PreferUpdateManyWithoutUserNestedInput
@@ -397,12 +426,14 @@ export type UserUpdateWithoutGoalsInput = {
 
 export type UserUncheckedUpdateWithoutGoalsInput = {
   userid?: Prisma.IntFieldUpdateOperationsInput | number
+  demoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   hasInterest?: Prisma.HasInterestUncheckedUpdateManyWithoutUserNestedInput
   preferences?: Prisma.PreferUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutHasInterestInput = {
+  demoKey?: string | null
   createdAt?: Date | string
   preferences?: Prisma.PreferCreateNestedManyWithoutUserInput
   goals?: Prisma.UserGoalCreateNestedManyWithoutUserInput
@@ -410,6 +441,7 @@ export type UserCreateWithoutHasInterestInput = {
 
 export type UserUncheckedCreateWithoutHasInterestInput = {
   userid?: number
+  demoKey?: string | null
   createdAt?: Date | string
   preferences?: Prisma.PreferUncheckedCreateNestedManyWithoutUserInput
   goals?: Prisma.UserGoalUncheckedCreateNestedManyWithoutUserInput
@@ -432,6 +464,7 @@ export type UserUpdateToOneWithWhereWithoutHasInterestInput = {
 }
 
 export type UserUpdateWithoutHasInterestInput = {
+  demoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   preferences?: Prisma.PreferUpdateManyWithoutUserNestedInput
   goals?: Prisma.UserGoalUpdateManyWithoutUserNestedInput
@@ -439,12 +472,14 @@ export type UserUpdateWithoutHasInterestInput = {
 
 export type UserUncheckedUpdateWithoutHasInterestInput = {
   userid?: Prisma.IntFieldUpdateOperationsInput | number
+  demoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   preferences?: Prisma.PreferUncheckedUpdateManyWithoutUserNestedInput
   goals?: Prisma.UserGoalUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutPreferencesInput = {
+  demoKey?: string | null
   createdAt?: Date | string
   hasInterest?: Prisma.HasInterestCreateNestedManyWithoutUserInput
   goals?: Prisma.UserGoalCreateNestedManyWithoutUserInput
@@ -452,6 +487,7 @@ export type UserCreateWithoutPreferencesInput = {
 
 export type UserUncheckedCreateWithoutPreferencesInput = {
   userid?: number
+  demoKey?: string | null
   createdAt?: Date | string
   hasInterest?: Prisma.HasInterestUncheckedCreateNestedManyWithoutUserInput
   goals?: Prisma.UserGoalUncheckedCreateNestedManyWithoutUserInput
@@ -474,6 +510,7 @@ export type UserUpdateToOneWithWhereWithoutPreferencesInput = {
 }
 
 export type UserUpdateWithoutPreferencesInput = {
+  demoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   hasInterest?: Prisma.HasInterestUpdateManyWithoutUserNestedInput
   goals?: Prisma.UserGoalUpdateManyWithoutUserNestedInput
@@ -481,6 +518,7 @@ export type UserUpdateWithoutPreferencesInput = {
 
 export type UserUncheckedUpdateWithoutPreferencesInput = {
   userid?: Prisma.IntFieldUpdateOperationsInput | number
+  demoKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   hasInterest?: Prisma.HasInterestUncheckedUpdateManyWithoutUserNestedInput
   goals?: Prisma.UserGoalUncheckedUpdateManyWithoutUserNestedInput
@@ -537,6 +575,7 @@ export type UserCountOutputTypeCountGoalsArgs<ExtArgs extends runtime.Types.Exte
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   userid?: boolean
+  demoKey?: boolean
   createdAt?: boolean
   hasInterest?: boolean | Prisma.User$hasInterestArgs<ExtArgs>
   preferences?: boolean | Prisma.User$preferencesArgs<ExtArgs>
@@ -546,20 +585,23 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
 
 export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   userid?: boolean
+  demoKey?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   userid?: boolean
+  demoKey?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectScalar = {
   userid?: boolean
+  demoKey?: boolean
   createdAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"userid" | "createdAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"userid" | "demoKey" | "createdAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   hasInterest?: boolean | Prisma.User$hasInterestArgs<ExtArgs>
   preferences?: boolean | Prisma.User$preferencesArgs<ExtArgs>
@@ -578,6 +620,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     userid: number
+    demoKey: string | null
     createdAt: Date
   }, ExtArgs["result"]["user"]>
   composites: {}
@@ -1006,6 +1049,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
  */
 export interface UserFieldRefs {
   readonly userid: Prisma.FieldRef<"User", 'Int'>
+  readonly demoKey: Prisma.FieldRef<"User", 'String'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
 }
     

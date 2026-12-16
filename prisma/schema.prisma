@@ -9,6 +9,7 @@ datasource db {
 
 model User {
   userid      Int           @id @default(autoincrement())
+  demoKey     String?       @unique 
   createdAt   DateTime      @default(now())
   hasInterest HasInterest[]
   preferences Prefer[]
